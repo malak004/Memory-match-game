@@ -8,21 +8,21 @@ class Board:
         self.columns=columns
         self.symbols=symbols
         self.pairs=(self.columns*self.rows)//2
-        self.list=[]
+        self.cards=[]
         
         #creating the cards pairs by slicing the symbols to the number of pairs
         
         chosen=self.symbols[:self.pairs]*2
         for symbol in chosen:
-            self.list.append(Card(symbol))
+            self.cards.append(Card(symbol))
             
-        random.shuffle(self.list)                   
+        random.shuffle(self.cards)                   
     
     def get_card(self,index):
-        return self.list[index]
+        return self.cards[index]
     
     def all_matched(self):
-        for card in self.list:
+        for card in self.cards:
             if card.state!=CardStatus.Matched:
                 return False
         return True        
