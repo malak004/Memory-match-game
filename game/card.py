@@ -27,8 +27,7 @@ class Card:
     def hide(self):
         if self._state!=CardStatus.Revealed: #if card matche can't hide it
             return False
-        else:
-            self._state=CardStatus.Hidden
+        self._state=CardStatus.Hidden
         return True
             
     @property
