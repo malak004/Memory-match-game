@@ -1,0 +1,27 @@
+AI USE LOG - Memory Match Game
+Tool: Claude (Anthropic)
+
+Dec 24 - Planning and Git
+Asked: "How should I divide this project in 5 days?"
+Used: day-by-day plan, folder structure (game/storage/gui).
+
+Dec 25 - Card
+Asked: What is an Enum and auto()? Why not plain strings?
+(Shared my Card class for review, several versions.)
+Used: the AI gave example code for the state Enum, the reveal()
+method and creating card pairs.
+Changed: I fixed comparisons with strings to Enum members and
+wrote match() and hide().
+
+Dec 26 - Board and Game
+Asked: What should the Board contain? Is it one-dimensional?
+Asked: Show me the structure of the Game class.
+Asked: Write documentation of the work so far.
+Changed: I replaced repeated if-blocks with slicing by number of
+pairs, stored Card objects instead of letters, added shuffling.
+
+Dec 27 - Game rules
+(Shared my select(), hide_mismatch() and is_finished() for review.)
+Asked: Why must the second-card check come first?
+Changed: I kept my own if/elif approach and fixed it until a
+mismatch, a repeated click and hiding worked.

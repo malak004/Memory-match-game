@@ -1,4 +1,4 @@
-from card import Card,CardStatus
+from game.card import Card,CardStatus
 import random
 SYMBOLS=['A','G','S','E','T','L','V','Z','Q','P','H','M']
 

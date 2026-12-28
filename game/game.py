@@ -1,7 +1,7 @@
-from board import Board
-from card import CardStatus
+from game.board import Board
 from enum import Enum
-
+from game.scoring import scoring
+import time
 levels={'easy':(3,4),
         'medium':(4,4),
         'hard':(4,6)
@@ -9,20 +9,24 @@ levels={'easy':(3,4),
 
 class MoveResult(Enum):
     FIRST='FIRST'
-    MATCH='MATCH '
+    MATCH='MATCH'
     MISMATCH ='MISMATCH'
     IGNORE='IGNORE'
 
 class Game:
     def __init__(self,name,level):
-        self.name=name
-        self.level=levels[level.lower()]
-        rows,cols=self.level
+        self.name=name.strip()
+        if not self.name:
+            raise ValueError ('Name cannot be empty')
+        self.level=level.lower()
+        rows,cols=levels[self.level]
         self.board=Board(rows,cols)
         self.first=None
         self.second=None
         self.attempts=0
         self.matched_pairs=0
+        self.start_time=None
+        self.end_time=None
         
     def select(self,index):
         if self.second!=None:
@@ -30,7 +34,9 @@ class Game:
         
         card=self.board.cards[index]
         
-        if  card.reveal():
+        if card.reveal():
+            if self.start_time==None:
+                self.start_time=time.monotonic()
             if self.first==None:
                 self.first=card
                 return MoveResult.FIRST
@@ -43,15 +49,21 @@ class Game:
                     self.first=None
                     self.second=None
                     self.matched_pairs+=1
+                    if self.is_finished():              
+                        self.end_time=time.monotonic()  
                     return MoveResult.MATCH
+                
                 else:
                     return MoveResult.MISMATCH
+        
         else:
             return MoveResult.IGNORE
     
     def hide_mismatch(self):
+        
         if self.second==None:
-            return 'nothing to hide'
+            return ''
+        
         else:
             self.first.hide()
             self.second.hide()
@@ -59,18 +71,18 @@ class Game:
             self.second=None
             
     def is_finished(self):
-        for i in self.board.cards:
-            if i.state!= CardStatus.Matched:
-                return False
-        return True
-                
-        
-if __name__ == "__main__":
-    game = Game("Malak", "easy")
-    print([c.value for c in game.board.cards])
-    print(game.select(0))
-    print(game.select(0))   
-    print(game.select(1))              
-            
-                
+        return self.board.all_matched()
+   
+    def elapsed_time(self):
+
+        if self.start_time is None:
+            return 0
+
+        if self.end_time is not None:
+            return self.end_time - self.start_time
+
+        return time.monotonic() - self.start_time
+    def score(self):
+        return scoring(self.attempts,self.matched_pairs,self.elapsed_time())
+                    
         
