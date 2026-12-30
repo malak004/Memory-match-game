@@ -82,7 +82,14 @@ class Game:
             return self.end_time - self.start_time
 
         return time.monotonic() - self.start_time
+    
     def score(self):
-        return scoring(self.attempts,self.matched_pairs,self.elapsed_time())
+        return scoring(self.attempts, self.matched_pairs, self.elapsed_time(),
+                    self.board.pairs, self.level)
+    
+    def result(self):
+        return {"name": self.name, "level": 
+            self.level, "score": self.score(), 
+            "time": int(self.elapsed_time()), "attempts": self.attempts}
                     
         
