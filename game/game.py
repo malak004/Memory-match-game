@@ -18,6 +18,10 @@ class Game:
         self.name=name.strip()
         if not self.name:
             raise ValueError ('Name cannot be empty')
+        
+        if not self.name.isalpha():
+            raise ValueError ('Name must be in letters only')
+        
         self.level=level.lower()
         rows,cols=levels[self.level]
         self.board=Board(rows,cols)
@@ -29,7 +33,7 @@ class Game:
         self.end_time=None
         
     def select(self,index):
-        if self.second!=None:
+        if self.second!=None:  # to make sure that nothing will happen until the second card is hidden or matched
             return MoveResult.IGNORE
         
         card=self.board.cards[index]
@@ -40,15 +44,18 @@ class Game:
             if self.first==None:
                 self.first=card
                 return MoveResult.FIRST
+            
             elif self.second==None:
                 self.attempts+=1
                 self.second=card
+                
                 if self.first.value==self.second.value:
                     self.first.match()
                     self.second.match()
                     self.first=None
                     self.second=None
                     self.matched_pairs+=1
+                    
                     if self.is_finished():              
                         self.end_time=time.monotonic()  
                     return MoveResult.MATCH

@@ -1,6 +1,6 @@
 from game.card import Card,CardStatus
 import random
-SYMBOLS=['🍕','🍔','🍟','🍿','🥪','🍬','🌭','🍫','🍰','🍪','🍣','🥐']
+SYMBOLS = ['★', '♥', '♦', '♣', '♠', '☀', '☂', '♫', '✈', '◮', '✿', '◯']
 
 class Board:
     def __init__(self,rows,columns,symbols=SYMBOLS):
@@ -26,6 +26,10 @@ class Board:
             if card.state!=CardStatus.Matched:
                 return False
         return True        
-        
+
+if __name__ == "__main__":
+    board = Board(3, 4)
+    for card in board.cards:
+        print(card.value, card.state.name)
 
         

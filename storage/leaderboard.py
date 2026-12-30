@@ -1,5 +1,5 @@
 import json 
-from game.game import Game
+
 
 def load_results(path):
     try:
@@ -10,12 +10,11 @@ def load_results(path):
         return []
     except json.JSONDecodeError:
         return []
+    
 def save_result(path, result):
-
+    
     results = load_results(path)
-
     results.append(result)
-
     with open(path, 'w') as file:
         json.dump(results,file)
         
@@ -31,7 +30,7 @@ def top_result(path, level):
 
     return sorted(filtered, key=rank)
         
-    
-    
+x=top_result('E:/ITI/02. Python Programming/Project/results.json','easy')
+print(x)  
         
         
